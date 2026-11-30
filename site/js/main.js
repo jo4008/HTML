@@ -1,0 +1,121 @@
+/* 소프트웨어학과 다시 만들기 - 자바스크립트
+   1) 메뉴 열고 닫기  2) 학년별 교육과정 탭  3) 교수 카드 강조 */
+
+document.documentElement.classList.add("js");
+
+/* 1) 메뉴 열고 닫기 (좁은 화면) */
+(function () {
+  var button = document.querySelector(".nav-toggle");
+  var nav = document.getElementById("site-nav");
+  if (!button || !nav) {
+    return;
+  }
+
+  function setOpen(open) {
+    nav.classList.toggle("open", open);
+    button.setAttribute("aria-expanded", open ? "true" : "false");
+    button.textContent = open ? "닫기" : "메뉴";
+  }
+
+  button.addEventListener("click", function () {
+    setOpen(button.getAttribute("aria-expanded") !== "true");
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && button.getAttribute("aria-expanded") === "true") {
+      setOpen(false);
+      button.focus();
+    }
+  });
+})();
+
+/* 2) 학년별 교육과정 탭 */
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+  if (tabs.length === 0) {
+    return;
+  }
+
+  function select(tab, moveFocus) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.setAttribute("tabindex", on ? "0" : "-1");
+      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+    });
+    if (moveFocus) {
+      tab.focus();
+    }
+  }
+
+  tabs.forEach(function (tab, index) {
+    tab.addEventListener("click", function () {
+      select(tab, false);
+      history.replaceState(null, "", "#" + tab.getAttribute("aria-controls"));
+    });
+
+    tab.addEventListener("keydown", function (event) {
+      var next = null;
+      if (event.key === "ArrowRight") {
+        next = tabs[(index + 1) % tabs.length];
+      } else if (event.key === "ArrowLeft") {
+        next = tabs[(index - 1 + tabs.length) % tabs.length];
+      } else if (event.key === "Home") {
+        next = tabs[0];
+      } else if (event.key === "End") {
+        next = tabs[tabs.length - 1];
+      }
+      if (next) {
+        event.preventDefault();
+        select(next, true);
+      }
+    });
+  });
+
+  /* 주소에 #grade3 처럼 적혀 있으면 그 학년부터 연다 */
+  var fromHash = tabs.filter(function (t) {
+    return "#" + t.getAttribute("aria-controls") === window.location.hash;
+  })[0];
+  select(fromHash || tabs[0], false);
+})();
+
+/* 3) 교수 카드 강조: 관심 분야 버튼을 누르면 맞는 카드만 강조 */
+(function () {
+  var buttons = Array.prototype.slice.call(document.querySelectorAll(".chip-btn"));
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".prof"));
+  var status = document.getElementById("filter-status");
+  if (buttons.length === 0 || cards.length === 0) {
+    return;
+  }
+
+  function apply(topic) {
+    var count = 0;
+    cards.forEach(function (card) {
+      var tags = (card.getAttribute("data-tags") || "").split(" ");
+      var match = topic === "all" || tags.indexOf(topic) !== -1;
+      card.classList.toggle("is-match", topic !== "all" && match);
+      card.classList.toggle("is-dim", topic !== "all" && !match);
+      if (match) {
+        count += 1;
+      }
+    });
+    buttons.forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-topic") === topic ? "true" : "false");
+    });
+    if (status) {
+      status.textContent =
+        topic === "all"
+          ? "교수 " + cards.length + "명을 모두 보여 줍니다."
+          : "‘" + topic + "’ 분야 교수 " + count + "명을 강조했습니다.";
+    }
+  }
+
+  buttons.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var topic = b.getAttribute("data-topic");
+      apply(b.getAttribute("aria-pressed") === "true" ? "all" : topic);
+    });
+  });
+
+  apply("all");
+})();
