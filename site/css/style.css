@@ -19,10 +19,6 @@
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
 body {
   margin: 0;
   background: var(--bg);
@@ -94,6 +90,7 @@ button:focus {
 .brand {
   display: flex;
   align-items: center;
+  min-height: 44px;
   gap: 10px;
   color: var(--ink);
   text-decoration: none;
@@ -789,8 +786,9 @@ p {
 
 .prof .lab-link {
   display: inline-block;
+  min-height: 44px;
   margin-top: 8px;
-  padding: 4px 12px;
+  padding: 9px 18px;
   border-radius: 999px;
   background: var(--amber);
   color: var(--ink);
@@ -805,7 +803,7 @@ p {
 }
 
 .prof.is-dim {
-  opacity: 0.38;
+  opacity: 0.5;
 }
 
 .lab-card h3 {
@@ -1009,15 +1007,5 @@ p {
 
   .brand-text small {
     display: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  .prof {
-    transition: none;
   }
 }
