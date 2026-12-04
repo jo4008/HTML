@@ -526,6 +526,26 @@ p {
   color: var(--muted);
 }
 
+.fold {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 4px 22px 8px;
+}
+
+.fold summary {
+  min-height: 44px;
+  padding: 10px 0;
+  font-weight: 800;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.fold[open] summary {
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+
 .after-quote {
   margin-top: 16px;
 }
