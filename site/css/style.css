@@ -263,14 +263,14 @@ p {
 
 .btn.ghost {
   background: transparent;
-  color: var(--ink);
-  border: 2px solid var(--ink);
+  color: #fff;
+  border: 2px solid rgba(255, 255, 255, 0.55);
   padding: 9px 22px;
 }
 
 .btn.ghost:hover {
-  background: rgba(14, 27, 61, 0.08);
-  color: var(--ink);
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
 }
 
 .note {
@@ -286,10 +286,9 @@ p {
 /* ---------- 메인 ---------- */
 
 .hero {
-  background: var(--sky);
-  color: var(--ink);
+  background: var(--ink);
+  color: #fff;
   padding: 64px 0 72px;
-  border-bottom: 1px solid var(--line);
 }
 
 .hero-grid {
@@ -300,22 +299,22 @@ p {
 }
 
 .hero h1 {
-  color: var(--ink);
+  color: #fff;
   font-size: 42px;
 }
 
 .hero h1 em {
   font-style: normal;
   font-size: 1.1em;
-  color: var(--blue);
+  color: var(--amber);
 }
 
 .hero .eyebrow {
-  color: var(--blue);
+  color: var(--amber);
 }
 
 .hero p {
-  color: var(--muted);
+  color: #cdd5ee;
   font-size: 19px;
 }
 
@@ -326,14 +325,14 @@ p {
 .code-figure figcaption {
   margin-top: 10px;
   font-size: 14px;
-  color: var(--muted);
+  color: #9fb0e0;
 }
 
 .code-window {
-  background: #fff;
-  border: 1px solid var(--line);
+  background: #16275a;
+  border: 1px solid #2c4083;
   border-radius: 14px;
-  box-shadow: 0 10px 30px rgba(37, 72, 217, 0.12);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
   overflow: hidden;
 }
 
@@ -342,8 +341,8 @@ p {
   align-items: center;
   gap: 6px;
   padding: 10px 14px;
-  background: #f1f3fa;
-  border-bottom: 1px solid var(--line);
+  background: #0b1530;
+  border-bottom: 1px solid #2c4083;
 }
 
 .dot {
@@ -368,7 +367,7 @@ p {
   margin-left: 8px;
   font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   font-size: 13px;
-  color: var(--muted);
+  color: #9fb0e0;
 }
 
 .code-body {
@@ -378,7 +377,7 @@ p {
   font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Apple SD Gothic Neo", monospace;
   font-size: 15px;
   line-height: 1.75;
-  color: var(--ink);
+  color: #e6ebfb;
   word-break: normal;
 }
 
@@ -387,26 +386,26 @@ p {
   width: 34px;
   padding-right: 14px;
   text-align: right;
-  color: #626b8a;
+  color: #8fa0d4;
   user-select: none;
 }
 
 .code-body .kw {
-  color: var(--blue);
+  color: #8fb0ff;
   font-weight: 700;
 }
 
 .code-body .str {
-  color: #0f7a55;
+  color: #4cd18a;
 }
 
 .code-body .com {
-  color: #5c6585;
+  color: #9fb0e0;
   font-style: italic;
 }
 
 .code-body .fn {
-  color: #9a5b00;
+  color: var(--amber);
   font-weight: 700;
 }
 
