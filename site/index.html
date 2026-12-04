@@ -7,8 +7,8 @@
   <meta name="description" content="상명대학교 소프트웨어학과가 무엇을 배우고 졸업 후 어디로 가는지 5분 안에 살펴보는 소개 사이트 (수업 과제, 비공식).">
   <meta name="theme-color" content="#0e1b3d">
   <link rel="icon" href="img/logo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=20261204-3">
-  <script src="js/main.js?v=20261204-3" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=20261204-5">
+  <script src="js/main.js?v=20261204-5" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">본문 바로가기</a>
@@ -44,17 +44,25 @@
             <a class="btn ghost" href="career.html">졸업 후 진로 보기</a>
           </div>
         </div>
-        <div class="week-card">
-          <h2>직접 만들어 보는 기회</h2>
-          <ul class="chips">
-            <li>실험·실습으로 실무능력</li>
-            <li>현장실무프로젝트</li>
-            <li>국내·해외 인턴십</li>
-            <li>소프트웨어프로젝트 (3학년)</li>
-            <li>소프트웨어캡스톤디자인 (4학년)</li>
-          </ul>
-          <p class="caption">학과 소개글과 교육과정에 실제로 나오는 항목입니다.</p>
-        </div>
+        <figure class="code-figure">
+          <div class="code-window" role="img" aria-label="직접 만들어 보는 기회를 파이썬 코드 모양으로 나타낸 그림: 실험·실습으로 실무능력, 현장실무프로젝트, 국내·해외 인턴십, 소프트웨어프로젝트, 소프트웨어캡스톤디자인">
+            <div class="code-bar" aria-hidden="true">
+              <span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>
+              <span class="code-file">my_future.py</span>
+            </div>
+            <pre class="code-body" aria-hidden="true"><span class="ln">1</span><span class="com"># 직접 만들어 보는 기회</span>
+<span class="ln">2</span>chances = [
+<span class="ln">3</span>    <span class="str">"실험·실습으로 실무능력"</span>,
+<span class="ln">4</span>    <span class="str">"현장실무프로젝트"</span>,
+<span class="ln">5</span>    <span class="str">"국내·해외 인턴십"</span>,
+<span class="ln">6</span>    <span class="str">"소프트웨어프로젝트"</span>,
+<span class="ln">7</span>    <span class="str">"소프트웨어캡스톤디자인"</span>,
+<span class="ln">8</span>]
+<span class="ln">9</span><span class="kw">for</span> c <span class="kw">in</span> chances:
+<span class="ln">10</span>    <span class="fn">build</span>(c)</pre>
+          </div>
+          <figcaption>학과 소개글과 교육과정에 실제로 나오는 항목을 코드 모양으로 그렸습니다.</figcaption>
+        </figure>
       </div>
     </section>
 
