@@ -1,5 +1,5 @@
 /* 소프트웨어학과 다시 만들기 - 자바스크립트
-   1) 메뉴 열고 닫기  2) 학년별 교육과정 탭  3) 교수 카드 강조 */
+   1) 메뉴 열고 닫기  2) 학년별 교육과정 탭  3) 교수 카드 강조  4) 메인 코드 창 타이핑 */
 
 document.documentElement.classList.add("js");
 
@@ -142,4 +142,78 @@ document.documentElement.classList.add("js");
   });
 
   apply("all");
+})();
+
+/* 4) 메인 코드 창 타이핑: 글자가 한 자씩 쳐지고, 두 번 반복한 뒤 완성된 모습으로 멈춘다.
+      '움직임 줄이기'를 켠 사람이나 자바스크립트가 꺼진 경우에는 처음부터 전부 보인다. */
+(function () {
+  var body = document.querySelector(".code-figure .code-body");
+  if (!body) {
+    return;
+  }
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    return;
+  }
+
+  var items = [];
+  (function collect(parent) {
+    Array.prototype.forEach.call(parent.childNodes, function (child) {
+      if (child.nodeType === 3) {
+        items.push({ node: child, text: child.nodeValue });
+      } else {
+        collect(child);
+      }
+    });
+  })(body);
+
+  var total = items.reduce(function (sum, item) {
+    return sum + item.text.length;
+  }, 0);
+
+  /* 쳐지는 동안 창 높이가 변하지 않게 처음 높이를 잡아 둔다 */
+  body.style.minHeight = body.offsetHeight + "px";
+
+  var cursor = document.createElement("span");
+  cursor.className = "cursor";
+  var shown = 0;
+  var rounds = 0;
+  var timer = null;
+
+  function render(count) {
+    var left = count;
+    var last = null;
+    items.forEach(function (item) {
+      var take = Math.max(0, Math.min(item.text.length, left));
+      item.node.nodeValue = item.text.slice(0, take);
+      left -= take;
+      if (take > 0) {
+        last = item.node;
+      }
+    });
+    if (last) {
+      last.parentNode.insertBefore(cursor, last.nextSibling);
+    } else if (cursor.parentNode) {
+      cursor.parentNode.removeChild(cursor);
+    }
+  }
+
+  function play() {
+    shown = 0;
+    render(0);
+    timer = window.setInterval(function () {
+      shown += 1;
+      render(shown);
+      if (shown >= total) {
+        window.clearInterval(timer);
+        rounds += 1;
+        if (rounds < 2) {
+          window.setTimeout(play, 3500);
+        } else {
+          cursor.parentNode.removeChild(cursor);
+        }
+      }
+    }, 32);
+  }
+
+  window.setTimeout(play, 600);
 })();

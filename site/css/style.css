@@ -400,6 +400,22 @@ p {
   color: #4cd18a;
 }
 
+.code-body .cursor {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.1em;
+  margin-left: 1px;
+  background: var(--amber);
+  vertical-align: -0.2em;
+  animation: cursor-blink 1s steps(1) infinite;
+}
+
+@keyframes cursor-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
 .code-body .com {
   color: #9fb0e0;
   font-style: italic;
@@ -560,15 +576,9 @@ p {
 }
 
 .more-box h3 {
-  margin: 0 0 6px;
+  margin: 0 0 8px;
   font-size: 18px;
   color: var(--ink);
-}
-
-.more-box p {
-  margin: 0 0 8px;
-  color: var(--muted);
-  font-size: 15px;
 }
 
 .more-links {
