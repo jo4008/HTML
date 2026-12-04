@@ -305,9 +305,8 @@ p {
 
 .hero h1 em {
   font-style: normal;
-  font-size: 1.25em;
+  font-size: 1.1em;
   color: var(--amber);
-  background: linear-gradient(transparent 72%, rgba(255, 180, 0, 0.3) 72%);
 }
 
 .hero .eyebrow {
