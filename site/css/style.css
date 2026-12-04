@@ -570,16 +570,26 @@ p {
   color: var(--amber);
 }
 
-.title-grid {
-  display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  gap: 40px;
-  align-items: center;
+.page-title .code-chip {
+  display: inline-block;
+  margin: 14px 0 0;
+  padding: 6px 14px;
+  background: #16275a;
+  border: 1px solid #2c4083;
+  border-radius: 8px;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Apple SD Gothic Neo", monospace;
+  font-size: 14px;
+  color: #e6ebfb;
 }
 
-.page-title .code-body {
-  padding: 12px 16px 14px 6px;
-  font-size: 14px;
+.page-title .code-chip .kw {
+  color: #8fb0ff;
+  font-weight: 700;
+}
+
+.page-title .code-chip .com {
+  color: #9fb0e0;
+  font-style: italic;
 }
 
 /* ---------- 학과 소개 ---------- */
@@ -1052,8 +1062,7 @@ p {
     grid-template-columns: 1fr;
   }
 
-  .hero-grid,
-  .title-grid {
+  .hero-grid {
     grid-template-columns: 1fr;
   }
 }
