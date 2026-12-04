@@ -426,6 +426,32 @@ p {
   font-weight: 700;
 }
 
+.code-out {
+  padding: 10px 18px 12px 18px;
+  border-top: 1px solid #2c4083;
+  background: #11204d;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Apple SD Gothic Neo", monospace;
+  font-size: 13px;
+}
+
+.out-line {
+  margin: 0;
+  line-height: 1.65;
+  color: #e6ebfb;
+}
+
+.out-line.cmd {
+  color: #9fb0e0;
+}
+
+.out-line.ok {
+  color: #4cd18a;
+}
+
+.out-line.is-hidden {
+  visibility: hidden;
+}
+
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
