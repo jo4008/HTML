@@ -730,6 +730,65 @@ p {
 
 /* ---------- 교육과정 ---------- */
 
+.year-flow {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.year-card {
+  display: block;
+  height: 100%;
+  padding: 16px 18px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--amber);
+  border-radius: var(--radius);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.year-card:hover {
+  border-color: var(--blue);
+  border-top-color: var(--amber);
+  color: var(--text);
+}
+
+.year-card[aria-current="true"] {
+  background: var(--sky);
+  border-color: var(--blue);
+  border-top-color: var(--amber);
+}
+
+.year-card small {
+  display: block;
+  color: var(--blue);
+  font-weight: 800;
+  font-size: 14px;
+}
+
+.year-card strong {
+  display: block;
+  margin: 2px 0 6px;
+  color: var(--ink);
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+.year-card span {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.year-hint {
+  margin: 0 0 26px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
 .tabs {
   display: none;
   gap: 8px;
@@ -1053,6 +1112,10 @@ p {
 /* ---------- 좁은 화면 ---------- */
 
 @media (max-width: 900px) {
+  .year-flow {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
   .grid.cols-4,
   .stats {
     grid-template-columns: repeat(2, 1fr);

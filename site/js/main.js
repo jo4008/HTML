@@ -36,6 +36,8 @@ document.documentElement.classList.add("js");
     return;
   }
 
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".year-card"));
+
   function select(tab, moveFocus) {
     tabs.forEach(function (t) {
       var on = t === tab;
@@ -43,10 +45,32 @@ document.documentElement.classList.add("js");
       t.setAttribute("tabindex", on ? "0" : "-1");
       document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
     });
+    cards.forEach(function (c) {
+      if (c.getAttribute("href") === "#" + tab.getAttribute("aria-controls")) {
+        c.setAttribute("aria-current", "true");
+      } else {
+        c.removeAttribute("aria-current");
+      }
+    });
     if (moveFocus) {
       tab.focus();
     }
   }
+
+  /* 4년 한눈에 카드를 누르면 그 학년 탭을 열고 탭 줄로 이동 */
+  cards.forEach(function (card) {
+    card.addEventListener("click", function (event) {
+      var target = tabs.filter(function (t) {
+        return "#" + t.getAttribute("aria-controls") === card.getAttribute("href");
+      })[0];
+      if (target) {
+        event.preventDefault();
+        select(target, false);
+        history.replaceState(null, "", card.getAttribute("href"));
+        target.parentNode.scrollIntoView();
+      }
+    });
+  });
 
   tabs.forEach(function (tab, index) {
     tab.addEventListener("click", function () {
