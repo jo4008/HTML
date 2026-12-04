@@ -547,6 +547,57 @@ p {
   font-size: 15px;
 }
 
+.admission {
+  grid-template-columns: 1fr 2fr;
+  align-items: stretch;
+}
+
+.more-box {
+  padding: 24px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.more-box h3 {
+  margin: 0 0 6px;
+  font-size: 18px;
+  color: var(--ink);
+}
+
+.more-box p {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.more-links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.more-links li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 14px;
+  padding: 4px 0;
+  border-top: 1px solid var(--line);
+}
+
+.more-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 800;
+}
+
+.more-links span {
+  color: var(--muted);
+  font-size: 15px;
+}
+
 /* ---------- 쪽 제목 ---------- */
 
 .page-title {
@@ -1111,6 +1162,10 @@ p {
   }
 
   .grid.cols-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .admission {
     grid-template-columns: 1fr;
   }
 
