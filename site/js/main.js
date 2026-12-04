@@ -3,6 +3,11 @@
 
 document.documentElement.classList.add("js");
 
+/* '움직임 줄이기'를 켠 사람에게는 배경 빛 신호를 끈다 */
+if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  document.documentElement.classList.add("calm");
+}
+
 /* 1) 메뉴 열고 닫기 (좁은 화면) */
 (function () {
   var button = document.querySelector(".nav-toggle");
@@ -144,7 +149,7 @@ document.documentElement.classList.add("js");
   apply("all");
 })();
 
-/* 4) 메인 코드 창: 글자가 한 자씩 쳐진 뒤 실행 결과가 한 줄씩 나온다. 두 번 반복하고 완성된 모습으로 멈춘다.
+/* 4) 메인 코드 창 타이핑: 글자가 한 자씩 쳐지고, 두 번 반복한 뒤 완성된 모습으로 멈춘다.
       '움직임 줄이기'를 켠 사람이나 자바스크립트가 꺼진 경우에는 처음부터 전부 보인다. */
 (function () {
   var body = document.querySelector(".code-figure .code-body");
@@ -155,7 +160,6 @@ document.documentElement.classList.add("js");
     return;
   }
 
-  var outLines = Array.prototype.slice.call(document.querySelectorAll(".code-figure .out-line"));
   var items = [];
   (function collect(parent) {
     Array.prototype.forEach.call(parent.childNodes, function (child) {
@@ -171,18 +175,14 @@ document.documentElement.classList.add("js");
     return sum + item.text.length;
   }, 0);
 
-  /* 쳐지는 동안 창 높이가 변하지 않게 처음 높이를 잡아 둔다 (결과 줄은 숨기되 자리는 둔다) */
+  /* 쳐지는 동안 창 높이가 변하지 않게 처음 높이를 잡아 둔다 */
   body.style.minHeight = body.offsetHeight + "px";
 
   var cursor = document.createElement("span");
   cursor.className = "cursor";
+  var shown = 0;
   var rounds = 0;
-
-  function removeCursor() {
-    if (cursor.parentNode) {
-      cursor.parentNode.removeChild(cursor);
-    }
-  }
+  var timer = null;
 
   function render(count) {
     var left = count;
@@ -197,49 +197,28 @@ document.documentElement.classList.add("js");
     });
     if (last) {
       last.parentNode.insertBefore(cursor, last.nextSibling);
-    } else {
-      removeCursor();
+    } else if (cursor.parentNode) {
+      cursor.parentNode.removeChild(cursor);
     }
   }
 
-  function showResults(done) {
-    var index = 0;
-    var timer = window.setInterval(function () {
-      outLines[index].classList.remove("is-hidden");
-      index += 1;
-      if (index >= outLines.length) {
-        window.clearInterval(timer);
-        done();
-      }
-    }, 420);
-  }
-
-  function prepare() {
-    render(0);
-    outLines.forEach(function (line) {
-      line.classList.add("is-hidden");
-    });
-  }
-
   function play() {
-    var shown = 0;
-    prepare();
-    var timer = window.setInterval(function () {
+    shown = 0;
+    render(0);
+    timer = window.setInterval(function () {
       shown += 1;
       render(shown);
       if (shown >= total) {
         window.clearInterval(timer);
-        removeCursor();
-        showResults(function () {
-          rounds += 1;
-          if (rounds < 2) {
-            window.setTimeout(play, 3500);
-          }
-        });
+        rounds += 1;
+        if (rounds < 2) {
+          window.setTimeout(play, 3500);
+        } else {
+          cursor.parentNode.removeChild(cursor);
+        }
       }
     }, 32);
   }
 
-  prepare();
   window.setTimeout(play, 600);
 })();
