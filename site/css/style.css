@@ -174,9 +174,10 @@ button:focus {
   display: inline-block;
   margin: 0 0 8px;
   color: var(--blue);
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Apple SD Gothic Neo", monospace;
   font-size: 14px;
   font-weight: 800;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.02em;
 }
 
 h1,
@@ -567,6 +568,18 @@ p {
 
 .page-title .eyebrow {
   color: var(--amber);
+}
+
+.title-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.page-title .code-body {
+  padding: 12px 16px 14px 6px;
+  font-size: 14px;
 }
 
 /* ---------- 학과 소개 ---------- */
@@ -1039,7 +1052,8 @@ p {
     grid-template-columns: 1fr;
   }
 
-  .hero-grid {
+  .hero-grid,
+  .title-grid {
     grid-template-columns: 1fr;
   }
 }

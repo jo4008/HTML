@@ -7,8 +7,8 @@
   <meta name="description" content="상명대학교 소프트웨어학과 교수 7명과 연구실 2곳을 관심 분야로 골라 살펴봅니다.">
   <meta name="theme-color" content="#0e1b3d">
   <link rel="icon" href="img/logo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=20261204-6">
-  <script src="js/main.js?v=20261204-6" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=20261204-7">
+  <script src="js/main.js?v=20261204-7" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">본문 바로가기</a>
@@ -34,10 +34,19 @@
 
   <main id="main">
     <section class="page-title">
-      <div class="wrap">
-        <p class="eyebrow">교수·연구실</p>
-        <h1>누가 가르치나요?</h1>
-        <p>관심 있는 분야를 누르면 맞는 교수가 강조됩니다. 연구실도 교수 곁에서 함께 봅니다.</p>
+      <div class="wrap title-grid">
+        <div>
+          <p class="eyebrow">교수·연구실</p>
+          <h1>누가 가르치나요?</h1>
+          <p>관심 있는 분야를 누르면 맞는 교수가 강조됩니다. 연구실도 교수 곁에서 함께 봅니다.</p>
+        </div>
+        <div class="code-window" role="img" aria-label="교수 7명과 연구실 DSPlab, LOG:Lab을 파이썬 코드 모양으로 나타낸 그림">
+          <div class="code-bar" aria-hidden="true"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span><span class="code-file">faculty.py</span></div>
+          <pre class="code-body" aria-hidden="true"><span class="ln">1</span><span class="com"># 교수와 연구실</span>
+<span class="ln">2</span>professors = 7
+<span class="ln">3</span>labs = [<span class="str">"DSPlab"</span>, <span class="str">"LOG:Lab"</span>]
+<span class="ln">4</span><span class="fn">print</span>(<span class="str">"관심 분야를 골라 보세요"</span>)</pre>
+        </div>
       </div>
     </section>
 
