@@ -615,6 +615,11 @@ p {
   text-decoration: none;
 }
 
+.course-guide {
+  margin-top: 28px;
+  height: auto;
+}
+
 .shortcut:hover {
   border-color: var(--blue);
   box-shadow: 0 6px 20px rgba(37, 72, 217, 0.12);
