@@ -376,6 +376,10 @@ p {
   align-items: center;
 }
 
+.hero-grid > * {
+  min-width: 0;
+}
+
 .hero h1 {
   color: #fff;
   font-size: 42px;
@@ -398,6 +402,7 @@ p {
 
 .code-figure {
   margin: 0;
+  min-width: 0;
 }
 
 .code-figure figcaption {
