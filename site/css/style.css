@@ -382,13 +382,19 @@ p {
 
 .hero h1 {
   color: #fff;
-  font-size: 42px;
+  font-size: 28px;
 }
 
 .hero h1 em {
   font-style: normal;
-  font-size: 1.1em;
   color: var(--amber);
+}
+
+.hero h1 .hero-name {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 64px;
+  line-height: 1.15;
 }
 
 .hero .eyebrow {
@@ -1326,9 +1332,16 @@ p {
     font-size: 16px;
   }
 
-  h1,
-  .hero h1 {
+  h1 {
     font-size: 30px;
+  }
+
+  .hero h1 {
+    font-size: 21px;
+  }
+
+  .hero h1 .hero-name {
+    font-size: 42px;
   }
 
   h2 {
