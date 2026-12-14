@@ -1249,14 +1249,6 @@ p {
 /* ---------- 좁은 화면 ---------- */
 
 /* 대상별 안내(고등학생·재학생): 한눈에 구분되게 큰 라벨과 색 띠로 강조 */
-.aud-hs {
-  border-top: 6px solid var(--amber);
-}
-
-.section.alt.aud-st {
-  border-top: 6px solid var(--blue);
-}
-
 .aud-badge {
   display: inline-flex;
   align-items: center;
