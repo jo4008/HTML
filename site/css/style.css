@@ -391,15 +391,6 @@ p {
   color: var(--amber);
 }
 
-/* 크기는 그대로 두고 글자 두께만 달리해 무게감을 줌 */
-.hero h1 .hero-lead {
-  font-weight: 600;
-}
-
-.hero h1 .hero-name {
-  font-weight: 800;
-}
-
 .hero .eyebrow {
   color: var(--amber);
 }
